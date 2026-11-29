@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0c0c">
+<title>LEGACY CHECKER — скачать программу для проверки</title>
+<meta name="description" content="Скачать LEGACY CHECKER — портативную программу для проверки. Прямая ссылка на exe с GitHub, без установки, Windows 10 / 11 x64.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fe9416'/%3E%3Cstop offset='1' stop-color='%23ffb134'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='40' height='40' rx='12' fill='url(%23g)'/%3E%3Cpath d='M15 24.5 L21.5 31 L33 18.5' stroke='%230c0c0c' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  /* ══════════ токены · палитра снята с legacy.sx ══════════ */
+  :root{
+    --bg:#0c0c0c;
+    --card:#151515; --card-2:#1a1a1a; --card-hover:#212121; --card-3:#1e1e1e;
+    --orange-1:#fe9416; --orange-2:#ffb134; --orange-light:#feab2e;
+    --gradient-accent:linear-gradient(36.48deg,var(--orange-1) 0%,var(--orange-2) 100%);
+    --glow-accent:rgba(255,166,41,.3);
+    --orange-10:rgba(254,148,22,.1); --orange-25:rgba(254,148,22,.25);
+    --text:#fff; --text-70:rgba(255,255,255,.7); --text-50:rgba(255,255,255,.5);
+    --border-w:rgba(255,255,255,.05); --border-w-2:rgba(255,255,255,.1);
+    --btn:rgba(255,255,255,.05); --btn-hover:rgba(255,255,255,.1);
+    --success:#64ce82; --danger:#ff4940;
+    --shadow:rgba(0,0,0,.2) 0 8px 24px;
+    --r-card:20px; --r-btn:12px; --r-chip:10px;
+    --font:'Geologica','Segoe UI Variable','Segoe UI','Helvetica Neue',Arial,sans-serif;
+  }
+
+  /* ══════════ база ══════════ */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font); background:var(--bg); color:var(--text);
+    font-size:16px; line-height:1.55; font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--orange-2);outline-offset:3px;border-radius:4px}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--card-2);color:var(--text);padding:10px 16px;border-radius:0 0 var(--r-chip) 0;z-index:99}
+  .skip:focus-visible{left:0}
+
+  .eyebrow{
+    font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--text-50);
+  }
+
+  /* ══════════ шапка ══════════ */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(12,12,12,.78);
+    -webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);
+    border-bottom:1px solid var(--border-w);
+  }
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:66px}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .logo svg{width:30px;height:30px;flex-shrink:0}
+  .wordmark{font-size:17px;font-weight:800;letter-spacing:.06em}
+  .wordmark span{
+    background:var(--gradient-accent);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    font-weight:700;margin-left:7px;
+  }
+  nav{display:flex;align-items:center;gap:26px}
+  nav a{color:var(--text-70);text-decoration:none;font-size:14px;font-weight:500;transition:color .18s}
+  nav a:hover{color:var(--text)}
+  .nav-links{display:contents}
+
+  /* ══════════ кнопки ══════════ */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font:inherit;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;
+    padding:13px 24px;border-radius:var(--r-btn);border:1px solid transparent;
+    transition:background .18s,transform .18s,filter .18s;
+  }
+  .btn-grad{
+    background:var(--gradient-accent);color:#0c0c0c;font-weight:800;
+    box-shadow:0 8px 24px rgba(255,150,40,.25);
+    position:relative;overflow:hidden;
+  }
+  .btn-grad:hover{transform:translateY(-1px);filter:brightness(1.05)}
+  .btn-grad:active{transform:translateY(0)}
+  .btn-ghost{background:var(--btn);border-color:var(--border-w-2);color:var(--text)}
+  .btn-ghost:hover{background:var(--btn-hover)}
+  .btn-sm{padding:9px 18px;font-size:14px}
+  .ripple{
+    position:absolute;width:10px;height:10px;border-radius:50%;
+    background:rgba(12,12,12,.22);pointer-events:none;
+    animation:ripple .45s ease-out forwards;
+  }
+  @keyframes ripple{from{transform:scale(0);opacity:.6}to{transform:scale(24);opacity:0}}
+
+  /* ══════════ герой ══════════ */
+  .hero{position:relative;padding:108px 0 150px;overflow:hidden}
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:70%;pointer-events:none;
+    background:radial-gradient(50% 62% at 50% 100%,var(--glow-accent) 0%,rgba(0,0,0,0) 72%);
+    opacity:.55;
+  }
+  .hero h1{
+    font-size:clamp(44px,7vw,76px);line-height:1.05;letter-spacing:-.02em;
+    font-weight:900;max-width:14ch;margin:18px 0 24px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:var(--gradient-accent);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero .lede{color:var(--text-70);font-size:19px;max-width:52ch;margin-bottom:36px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:500;color:var(--text-70);
+    background:rgba(255,255,255,.04);border:1px solid var(--border-w);
+    padding:8px 14px;border-radius:var(--r-chip);
+  }
+  .chip svg{width:14px;height:14px;color:var(--text-50)}
+
+  /* ══════════ секции ══════════ */
+  section{padding:84px 0}
+  .section-header{margin-bottom:44px;max-width:640px}
+  .section-header h2{
+    font-size:clamp(28px,4vw,40px);line-height:1.12;letter-spacing:-.015em;
+    font-weight:800;margin:12px 0 12px;
+  }
+  .section-header p{color:var(--text-70);font-size:16px;max-width:52ch}
+
+  /* карточки возможностей — асимметричная сетка */
+  .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .feature{
+    background:var(--card);border:1px solid var(--border-w);
+    border-radius:var(--r-card);padding:28px;
+    transition:background .18s,transform .18s;
+  }
+  .feature:hover{background:var(--card-hover);transform:translateY(-2px)}
+  .feature.span-2{grid-column:span 2}
+  .feature .num{
+    display:block;font-size:11px;font-weight:600;letter-spacing:.1em;
+    text-transform:uppercase;color:rgba(254,148,22,.6);margin-bottom:14px;
+  }
+  .feature .ico{color:var(--text-50);margin-bottom:16px}
+  .feature .ico svg{width:26px;height:26px}
+  .feature h3{font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin-bottom:10px}
+  .feature p{color:var(--text-70);font-size:15px;max-width:44ch}
+  .feature.featured{border-color:var(--orange-25)}
+  .feature.featured .ico{color:var(--orange-light)}
+
+  /* ══════════ блок скачивания ══════════ */
+  .download-zone{position:relative;padding:26px 0 0}
+  .dl-card{
+    position:relative;background:var(--card);
+    border:1px solid var(--orange-25);border-radius:24px;
+    padding:56px 32px;text-align:center;overflow:hidden;
+    box-shadow:var(--shadow),0 0 70px rgba(255,166,41,.07);
+  }
+  .dl-card::before{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:85%;pointer-events:none;
+    background:radial-gradient(50% 100% at 50% 100%,rgba(255,166,41,.14) 0%,rgba(0,0,0,0) 70%);
+  }
+  .dl-card>*{position:relative}
+  .dl-card h2{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.015em;margin-bottom:10px}
+  .dl-card .sub{color:var(--text-70);font-size:16px;max-width:44ch;margin:0 auto 32px}
+  .dl-btn{padding:19px 46px;font-size:17px;border-radius:14px}
+  .dl-btn svg{width:18px;height:18px}
+  .file-status{
+    display:inline-flex;align-items:center;gap:9px;margin-top:26px;
+    font-size:13.5px;font-weight:500;color:var(--text-70);
+    background:rgba(255,255,255,.03);border:1px solid var(--border-w);
+    padding:9px 16px;border-radius:var(--r-chip);
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--text-50);flex-shrink:0}
+  .st-ok .dot{background:var(--success)}
+  .st-ok .st-text{color:var(--success)}
+  .st-bad .dot{background:var(--danger)}
+  .st-bad .st-text{color:var(--danger)}
+  .direct{
+    margin-top:20px;font-size:13px;color:var(--text-50);
+    max-width:100%;overflow-wrap:anywhere;
+  }
+  .direct a{color:var(--text-70)}
+  .direct a:hover{color:var(--text)}
+
+  /* ══════════ установка: 3 шага ══════════ */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{
+    background:var(--card);border:1px solid var(--border-w);
+    border-radius:var(--r-card);padding:28px;
+  }
+  .step .n{
+    font-size:15px;font-weight:800;letter-spacing:.06em;
+    background:var(--gradient-accent);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin-bottom:14px;
+  }
+  .step h3{font-size:18px;font-weight:700;letter-spacing:-.01em;margin-bottom:10px}
+  .step p{color:var(--text-70);font-size:14.5px}
+  .step code{
+    font-family:inherit;font-size:13px;color:var(--orange-light);
+    background:var(--orange-10);padding:2px 7px;border-radius:6px;
+  }
+
+  /* ══════════ вопросы ══════════ */
+  .faq{display:flex;flex-direction:column;gap:14px;max-width:760px}
+  details{
+    background:var(--card);border:1px solid var(--border-w);
+    border-radius:var(--r-card);
+  }
+  details[open]{border-color:var(--border-w-2)}
+  summary{
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+    cursor:pointer;list-style:none;padding:20px 24px;
+    font-size:16px;font-weight:600;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary svg{width:16px;height:16px;color:var(--text-50);flex-shrink:0;transition:transform .18s}
+  details[open] summary svg{transform:rotate(180deg)}
+  details .a{padding:0 24px 22px;color:var(--text-70);font-size:15px;max-width:62ch}
+  details .a a{color:var(--orange-light)}
+
+  /* ══════════ финальный призыв ══════════ */
+  .closing{position:relative;text-align:center;padding:110px 0 130px;overflow:hidden}
+  .closing::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:80%;pointer-events:none;
+    background:radial-gradient(50% 62% at 50% 100%,var(--glow-accent) 0%,rgba(0,0,0,0) 72%);
+    opacity:.5;
+  }
+  .closing>*{position:relative}
+  .closing h2{font-size:clamp(32px,5vw,52px);font-weight:900;letter-spacing:-.02em;margin-bottom:14px}
+  .closing p{color:var(--text-70);font-size:17px;max-width:44ch;margin:0 auto 34px}
+
+  /* ══════════ футер ══════════ */
+  footer{border-top:1px solid var(--border-w);padding:34px 0}
+  .foot{
+    display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+    color:var(--text-50);font-size:13px;
+  }
+  .foot .links{display:flex;gap:22px}
+  .foot a{color:var(--text-50);text-decoration:none}
+  .foot a:hover{color:var(--text-70)}
+
+  /* ══════════ адаптив ══════════ */
+  @media (max-width:860px){
+    .feature-grid,.steps{grid-template-columns:1fr}
+    .feature.span-2{grid-column:span 1}
+    .nav-links{display:none}
+  }
+  @media (max-width:520px){
+    .hero{padding:76px 0 118px}
+    .hero .lede{font-size:17px}
+    .dl-card{padding:42px 20px}
+    .dl-btn{width:100%}
+    section{padding:64px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .btn-grad:hover{transform:none}
+    .feature:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Перейти к содержимому</a>
+
+<!-- ══════════ ШАПКА ══════════ -->
+<header data-od-id="topnav">
+  <div class="wrap bar">
+    <a class="logo" href="#" aria-label="LEGACY CHECKER — на главную">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fe9416"/><stop offset="1" stop-color="#ffb134"/>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="40" height="40" rx="12" fill="url(#mark)"/>
+        <path d="M15 24.5 L21.5 31 L33 18.5" stroke="#0c0c0c" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="wordmark">LEGACY<span>CHECKER</span></span>
+    </a>
+    <nav aria-label="Основная навигация">
+      <span class="nav-links">
+        <a href="#features">Возможности</a>
+        <a href="#install">Установка</a>
+        <a href="#faq">Вопросы</a>
+      </span>
+      <a class="btn btn-ghost btn-sm" href="#download">Скачать</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ══════════ ГЕРОЙ ══════════ -->
+  <section class="hero" data-od-id="hero">
+    <div class="wrap">
+      <span class="eyebrow">Программа для проверки · Windows</span>
+      <h1>Скачай. Запусти. <em>Проверь.</em></h1>
+      <p class="lede">
+        LEGACY CHECKER — один exe-файл без установки. Качается напрямую с GitHub,
+        запускается на Windows 10 и 11, результат виден сразу.
+      </p>
+      <div class="hero-actions">
+        <!-- ↓ ссылка подставляется скриптом из DOWNLOAD_URL ↓ -->
+        <a class="btn btn-grad" data-download href="https://github.com/bigkabani/legacycheber/raw/refs/heads/main/LegacyChecker.exe" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Скачать .exe
+        </a>
+        <a class="btn btn-ghost" href="#install">Как установить</a>
+      </div>
+      <div class="chips">
+        <span class="chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          Windows 10 / 11 · x64
+        </span>
+        <span class="chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Без установки
+        </span>
+        <span class="chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77 5.44 5.44 0 0 0 3.5 8.55c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          Файл лежит на GitHub
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ ВОЗМОЖНОСТИ ══════════ -->
+  <section id="features" data-od-id="features">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="eyebrow">Что внутри</span>
+        <h2>Просто файл. Ничего лишнего.</h2>
+        <p>Никаких установщиков, папок в AppData и записей в реестре — программа делает одно дело и не оставляет следов.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature featured span-2" data-od-id="feature-01">
+          <span class="num">— 01 / Файл</span>
+          <div class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          </div>
+          <h3>Один exe. Точка.</h3>
+          <p>LEGACY CHECKER — портативная программа в одном файле. Скачал, запустил, проверил, закрыл. Удалил — и от неё ничего не осталось: ни папок, ни настроек, ни следов в системе.</p>
+        </div>
+        <div class="feature" data-od-id="feature-02">
+          <span class="num">— 02 / Ссылка</span>
+          <div class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </div>
+          <h3>Всегда свежая версия</h3>
+          <p>Файл лежит в репозитории на GitHub. Обновишь билд в репо — сайт тут же раздаёт новую версию, страницу править не нужно.</p>
+        </div>
+        <div class="feature" data-od-id="feature-03">
+          <span class="num">— 03 / Статус</span>
+          <div class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>Статус файла на виду</h3>
+          <p>Перед скачиванием страница проверяет, что файл доступен: зелёная точка — всё на месте, файл качается прямо сейчас.</p>
+        </div>
+        <div class="feature" data-od-id="feature-04">
+          <span class="num">— 04 / Система</span>
+          <div class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Windows 10 / 11 x64</h3>
+          <p>Собрано под 64-битные Windows. На 32-битных системах и старых сборках программа не запустится.</p>
+        </div>
+        <div class="feature" data-od-id="feature-05">
+          <span class="num">— 05 / Скачивание</span>
+          <div class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><line x1="20" y1="16.58" x2="20" y2="18A2 2 0 0 1 18 20H6a2 2 0 0 1-2-2v-1.42"/><polyline points="8 5 12 1 16 5"/><line x1="12" y1="1" x2="12" y2="8"/></svg>
+          </div>
+          <h3>Прямая ссылка</h3>
+          <p>Файл качается браузером напрямую: без файлообменников, таймеров и «премиум-скорости».</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ СКАЧАТЬ ══════════ -->
+  <section id="download" class="download-zone" data-od-id="download">
+    <div class="wrap">
+      <div class="dl-card">
+        <h2>Скачать LEGACY CHECKER</h2>
+        <p class="sub">Портативный exe для Windows. Файл забирается напрямую из репозитория на GitHub.</p>
+        <!-- ↓ ссылка подставляется скриптом из DOWNLOAD_URL ↓ -->
+        <a class="btn btn-grad dl-btn" data-download href="https://github.com/bigkabani/legacycheber/raw/refs/heads/main/LegacyChecker.exe" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Скачать .exe
+        </a>
+        <div class="file-status" id="fileStatus" role="status">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="st-text">Статус файла: проверяю…</span>
+        </div>
+        <p class="direct">Кнопка не сработала? Открой <a data-download href="https://github.com/bigkabani/legacycheber/raw/refs/heads/main/LegacyChecker.exe">прямую ссылку на файл</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ УСТАНОВКА: 3 ШАГА ══════════ -->
+  <section id="install" data-od-id="install">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="eyebrow">Установка</span>
+        <h2>Три шага — и всё работает</h2>
+        <p>Установщика нет и не будет: программа живёт в одном файле.</p>
+      </div>
+      <div class="steps">
+        <div class="step" data-od-id="step-01">
+          <span class="n">01</span>
+          <h3>Скачай файл</h3>
+          <p>Нажми «Скачать .exe» — браузер заберёт <code>LegacyChecker.exe</code> напрямую с GitHub в папку «Загрузки».</p>
+        </div>
+        <div class="step" data-od-id="step-02">
+          <span class="n">02</span>
+          <h3>Разреши SmartScreen</h3>
+          <p>Windows может показать синее окно «Система защитила ваш компьютер» — это нормально для нового exe без цифровой подписи. Нажми «Подробнее», затем «Выполнить в любом случае».</p>
+        </div>
+        <div class="step" data-od-id="step-03">
+          <span class="n">03</span>
+          <h3>Запусти и проверь</h3>
+          <p>Открой файл двойным кликом. Программа запустится сразу — без распаковки, установки и перезагрузки.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ ВОПРОСЫ ══════════ -->
+  <section id="faq" data-od-id="faq">
+    <div class="wrap">
+      <div class="section-header">
+        <span class="eyebrow">Вопросы</span>
+        <h2>Если что-то не так</h2>
+      </div>
+      <div class="faq">
+        <details data-od-id="faq-01">
+          <summary>
+            Антивирус ругается на файл. Это нормально?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="a">Новый exe без цифровой подписи часто получает предупреждение — эвристика, а не конкретная находка. Скачивай только по ссылке с этой страницы, тогда файл приходит ровно тот, что лежит в репозитории.</p>
+        </details>
+        <details data-od-id="faq-02">
+          <summary>
+            Файл не скачивается
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="a">Смотри точку статуса в блоке «Скачать»: красная значит, что файла в репозитории сейчас нет — он ещё не загружен или перезаливается. Зелёная — файл на месте, попробуй <a data-download href="https://github.com/bigkabani/legacycheber/raw/refs/heads/main/LegacyChecker.exe">прямую ссылку</a> в новом окне.</p>
+        </details>
+        <details data-od-id="faq-03">
+          <summary>
+            На каких Windows запускается?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="a">Windows 10 и Windows 11, только 64-бит. На 32-битных системах программа не запустится.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ ФИНАЛЬНЫЙ ПРИЗЫВ ══════════ -->
+  <section class="closing" data-od-id="closing-cta">
+    <div class="wrap">
+      <h2>Готов проверить?</h2>
+      <p>Один файл, одна минута, ноль установки.</p>
+      <!-- ↓ ссылка подставляется скриптом из DOWNLOAD_URL ↓ -->
+      <a class="btn btn-grad dl-btn" data-download href="https://github.com/bigkabani/legacycheber/raw/refs/heads/main/LegacyChecker.exe" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Скачать .exe
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══════════ ФУТЕР ══════════ -->
+<footer data-od-id="footer">
+  <div class="wrap foot">
+    <span>© 2026 LEGACY CHECKER</span>
+    <div class="links">
+      <a data-download href="https://github.com/bigkabani/legacycheber/raw/refs/heads/main/LegacyChecker.exe">Прямая ссылка</a>
+      <a href="#download">Скачать</a>
+      <a href="#faq">Вопросы</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   ССЫЛКА НА ФАЙЛ — стоит твоя ссылка на LegacyChecker.exe.
+   Перезальёшь файл в другое место — поправь одну строку ниже.
+   После замены обновятся все кнопки и прямые ссылки на странице.
+   ═══════════════════════════════════════════════════════════════ */
+const DOWNLOAD_URL = "https://github.com/bigkabani/legacycheber/raw/refs/heads/main/LegacyChecker.exe";
+
+/* подставляем ссылку во все кнопки */
+document.querySelectorAll("[data-download]").forEach(a => { a.href = DOWNLOAD_URL; });
+
+/* живой статус файла: зелёная точка — доступен, красная — нет */
+(function () {
+  var box = document.getElementById("fileStatus");
+  var text = box.querySelector(".st-text");
+  function set(state, msg) {
+    box.classList.remove("st-ok", "st-bad");
+    if (state) { box.classList.add("st-ok"); }
+    else if (state === false) { box.classList.add("st-bad"); }
+    text.textContent = "Статус файла: " + msg;
+  }
+  set(null, "не удалось проверить");
+  /* для проверки статуса переводим ссылку в прямую форму raw.githubusercontent.com */
+  var CHECK_URL = DOWNLOAD_URL
+    .replace("://github.com/", "://raw.githubusercontent.com/")
+    .replace("/raw/refs/heads/", "/")
+    .replace("/raw/", "/");
+  fetch(CHECK_URL, { method: "HEAD" })
+    .then(function (r) { set(r.ok, r.ok ? "доступен · проверено сейчас" : "не найден в репозитории"); })
+    .catch(function () { set(null, "не удалось проверить"); });
+})();
+
+/* круговая волна на оранжевых кнопках при нажатии */
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  document.querySelectorAll(".btn-grad").forEach(function (b) {
+    b.addEventListener("pointerdown", function (e) {
+      if (reduce.matches) return;
+      var r = b.getBoundingClientRect();
+      var s = document.createElement("span");
+      s.className = "ripple";
+      s.style.left = (e.clientX - r.left) + "px";
+      s.style.top = (e.clientY - r.top) + "px";
+      b.appendChild(s);
+      setTimeout(function () { s.remove(); }, 500);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
